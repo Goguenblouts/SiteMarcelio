@@ -192,10 +192,6 @@ section{padding:34px 0 54px}
 /* Contato */
 .contact-box{border:1px solid #A000FF44;border-radius:12px;padding:32px;background:radial-gradient(ellipse at 100% 0,#A000FF33,transparent 55%),radial-gradient(ellipse at 0% 100%,#35005E88,transparent 60%),#0e0a1d;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .contact-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.copy-email{background:#16102b;border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:99px;font-size:11px;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
-.copy-email:hover{border-color:var(--neon);background:#35005E66}
-.copy-email.copied{border-color:var(--neon);color:var(--neon)}
-
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:10px}
 .footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .footer-inner a:hover{color:var(--neon)}
@@ -444,12 +440,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <div>
         <div class="eyebrow"><span class="dot"></span> Tem um projeto em mente?</div>
         <h2 style="font:700 clamp(26px,4vw,42px) 'Space Grotesk';letter-spacing:-.05em;color:var(--text)">Vamos criar algo <span style="color:var(--neon)">incrível.</span></h2>
-        <p style="color:var(--muted);font-size:12px;margin-top:7px">Envie um briefing rápido ou copie o e-mail direto.</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:7px">Fale comigo pelo WhatsApp ou envie um briefing rápido.</p>
       </div>
       <div class="contact-actions">
-        <button class="copy-email" id="copy-email" type="button" data-email="contato@marceliovenancio.com">
-          <span>📋</span> <span id="copy-label">contato@marceliovenancio.com</span>
-        </button>
+        <a class="btn" href="https://wa.me/5562986369673" target="_blank" rel="noopener noreferrer">WhatsApp <span class="round">↗</span></a>
         <button type="button" class="btn primary open-briefing">Montar briefing rápido <span class="round">↗</span></button>
       </div>
     </div>
@@ -554,7 +548,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 
         <div class="drawer-actions">
           <button type="submit" class="btn-whatsapp">Enviar briefing via WhatsApp ↗</button>
-          <button type="button" class="btn" id="send-email-briefing" style="justify-content:center">Enviar por E-mail</button>
         </div>
       </form>
     </div>
@@ -564,7 +557,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 
 <script>
 const WHATSAPP_NUMBER = "5562986369673";
-const CONTACT_EMAIL = "contato@marceliovenancio.com";
 
 const PROJECTS = [
   {
@@ -1042,14 +1034,6 @@ document.getElementById("briefing-form").addEventListener("submit", e => {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
 
-document.getElementById("send-email-briefing").addEventListener("click", () => {
-  const name = document.getElementById("client-name").value.trim() || "Cliente";
-  const idea = document.getElementById("client-idea").value.trim();
-  const subject = `Novo Projeto (${selectedService}) — ${name}`;
-  const body = `Olá Marcélio,\n\nNome/Marca: ${name}\nÁrea: ${selectedService}\n\nDetalhes:\n${idea}`;
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
-
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (drawer.classList.contains("open")) closeBriefing();
@@ -1090,19 +1074,6 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-document.getElementById("copy-email").addEventListener("click", function() {
-  const email = this.dataset.email;
-  navigator.clipboard.writeText(email).then(() => {
-    const label = document.getElementById("copy-label");
-    this.classList.add("copied");
-    label.textContent = "E-mail copiado!";
-    setTimeout(() => {
-      this.classList.remove("copied");
-      label.textContent = email;
-    }, 2200);
-  });
-});
 
 document.getElementById("menu-toggle").addEventListener("click", () => {
   const old = document.getElementById("mobile-nav");

@@ -1,509 +1,1135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marcelio Venancio</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Syne:wght@400;700;800&family=DM+Mono&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<meta name="description" content="Portfólio de Marcélio Venancio — design, direção de arte, fotografia e experiências digitais.">
+<title>Marcélio Venancio — Design & Experiências Digitais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#0c0b0f;--ash:#f5f0e8;--dim:rgba(245,240,232,.35);--border:rgba(245,240,232,.07);--surface:#141318}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--ash);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none}
-#cur{position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:exclusion;width:8px;height:8px}
-#cur-dot{width:8px;height:8px;background:var(--ash);border-radius:50%}
-#cur-ring{width:36px;height:36px;border:1px solid rgba(245,240,232,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:width .4s,height .4s,opacity .3s,margin .4s}
-body.on-link #cur-ring{width:56px;height:56px;margin:-10px}
-#noise{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
-
-/* LOADER */
-#loader{position:fixed;inset:0;background:var(--ink);z-index:9990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity 1.2s,visibility 1.2s}
-#loader.gone{opacity:0;visibility:hidden}
-.l-name{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,8vw,100px);font-weight:300;font-style:italic;letter-spacing:-.02em;overflow:hidden;line-height:1}
-.l-name span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
-.l-name.in span{transform:translateY(0)}
-.l-bar{width:1px;height:80px;background:rgba(245,240,232,.08);margin:48px auto 12px;position:relative}
-.l-fill{position:absolute;top:0;left:0;width:1px;background:var(--ash);height:0%;transition:height .04s linear}
-.l-num{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--dim)}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:32px 56px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,border-color .4s}
-nav.scrolled{background:rgba(12,11,15,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;font-weight:300;color:var(--ash);text-decoration:none;opacity:.6;transition:opacity .3s}
-.nav-logo:hover{opacity:1}
-.nav-links{display:flex;gap:48px}
-.nav-links a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .3s;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:rgba(245,240,232,.4);transition:width .4s}
-.nav-links a:hover{color:var(--ash)}
-.nav-links a:hover::after{width:100%}
-.nav-ham{display:none;flex-direction:column;gap:6px;background:none;border:none;cursor:none;padding:4px}
-.nav-ham span{width:22px;height:1px;background:var(--ash);display:block;opacity:.5}
-#mmenu{position:fixed;inset:0;background:var(--ink);z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:40px;display:none}
-#mmenu.open{display:flex}
-#mmenu a{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:56px;font-weight:300;color:var(--ash);text-decoration:none;opacity:.4;transition:opacity .2s}
-#mmenu a:hover{opacity:1}
-#mclose{position:absolute;top:32px;right:40px;background:none;border:none;color:var(--ash);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.35;cursor:none}
-
-/* HERO */
-#hero{position:relative;height:100vh;display:flex;align-items:flex-end;padding:0 56px 80px;overflow:hidden}
-#hero-canvas{position:absolute;inset:0;z-index:0}
-.hero-inner{position:relative;z-index:2}
-.hero-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.25);margin-bottom:20px}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(72px,10vw,144px);font-weight:300;line-height:.9;letter-spacing:-.02em;margin-bottom:0}
-.hero-title em{font-style:italic;color:rgba(245,240,232,.35)}
-.hero-title strong{font-weight:300;display:block}
-.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;position:absolute;bottom:80px;left:56px;right:56px}
-.hero-sub{font-family:'DM Mono',monospace;font-size:11px;line-height:1.9;color:rgba(245,240,232,.25);max-width:260px}
-.scroll-hint{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.18);display:flex;flex-direction:column;align-items:center;gap:14px}
-.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,rgba(245,240,232,.3),transparent);animation:sdrop 2s ease-in-out infinite}
-@keyframes sdrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* SECTIONS */
-.sec{position:relative;z-index:10;padding:140px 56px}
-.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.22);margin-bottom:24px}
-.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1;letter-spacing:-.01em;margin-bottom:64px}
-.sec-title em{font-style:italic;color:rgba(245,240,232,.28)}
-
-/* ABOUT */
-#about-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:start}
-.about-frame{position:relative}
-.about-img-wrap{overflow:hidden;position:relative}
-.about-img-wrap::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,rgba(61,90,71,.12),transparent 50%);pointer-events:none}
-.about-img-wrap img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;filter:grayscale(25%) contrast(1.05);transition:filter .8s,opacity .7s}
-.about-caption{position:absolute;bottom:-18px;right:-18px;background:var(--ink);border:1px solid var(--border);padding:14px 18px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--dim);line-height:1.9;text-transform:uppercase}
-.about-text p{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.75;color:rgba(245,240,232,.65);margin-bottom:24px;font-weight:300}
-.about-text p em{font-style:italic;color:var(--ash)}
-.about-text p strong{font-weight:400;color:var(--ash)}
-.divider{width:40px;height:1px;background:var(--border);margin:36px 0}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.stag{padding:5px 14px;border:1px solid var(--border);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);transition:all .4s;border-radius:2px}
-.stag:hover{border-color:rgba(245,240,232,.3);color:var(--ash)}
-
-/* MARQUEE */
-.mq-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin:0 0 0}
-.mq-track{display:flex;gap:72px;white-space:nowrap;animation:mq 20s linear infinite}
-.mq-track span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(245,240,232,.18);flex-shrink:0}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* PORTFOLIO */
-#portfolio{padding:140px 56px}
-.pf-nav{display:flex;gap:0;margin-bottom:56px;border-bottom:1px solid var(--border)}
-.pf-btn{background:none;border:none;color:rgba(245,240,232,.22);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:12px 24px 12px 0;border-bottom:1px solid transparent;margin-bottom:-1px;transition:all .3s;cursor:none}
-.pf-btn:hover{color:rgba(245,240,232,.6)}
-.pf-btn.on{color:var(--ash);border-bottom-color:rgba(245,240,232,.45)}
-.pf-pane{display:none}
-.pf-pane.on{display:block}
-
-/* DYNAMIC PROJECTS */
-.dyn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
-.dyn-item{background:var(--ink);overflow:hidden;position:relative}
-.dyn-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:grayscale(25%);transition:transform .7s cubic-bezier(.4,0,.2,1),filter .5s}
-.dyn-item:hover img{transform:scale(1.06);filter:grayscale(0%) brightness(1.08)}
-.dyn-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,15,.92) 0%,transparent 55%);opacity:0;transition:opacity .4s;padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
-.dyn-item:hover .dyn-over{opacity:1}
-.dyn-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;font-style:italic;color:var(--ash);margin-bottom:6px}
-.dyn-desc{font-family:'DM Mono',monospace;font-size:9px;line-height:1.7;color:rgba(245,240,232,.5);margin-bottom:10px}
-.dyn-stack{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.dyn-stk{padding:2px 8px;border:1px solid rgba(245,240,232,.15);font-family:'DM Mono',monospace;font-size:8px;color:rgba(245,240,232,.35);letter-spacing:.08em}
-.dyn-link{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(245,240,232,.5);text-decoration:none;text-transform:uppercase;transition:color .2s}
-.dyn-link:hover{color:var(--ash)}
-.dyn-empty{grid-column:1/-1;padding:60px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:rgba(245,240,232,.15)}
-
-/* STATIC GRIDS */
-.pg{display:grid;gap:1px;background:var(--border)}
-.pg.g4{grid-template-columns:repeat(4,1fr)}
-.pg.g3{grid-template-columns:repeat(3,1fr)}
-.pg.g2{grid-template-columns:repeat(2,1fr)}
-.pi{overflow:hidden;aspect-ratio:1;background:var(--ink);position:relative}
-.pi img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(20%);transition:transform .7s cubic-bezier(.4,0,.2,1),filter .5s}
-.pi:hover img{transform:scale(1.07);filter:grayscale(0%) brightness(1.08)}
-.pi-lbl{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.45);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
-.pi:hover .pi-lbl{opacity:1;transform:none}
-.sec-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,240,232,.16);margin:32px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-
-/* ALBUMS */
-.albums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:1px}
-.alb{background:var(--ink);overflow:hidden}
-.alb img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:grayscale(35%) contrast(1.1);transition:transform .8s cubic-bezier(.4,0,.2,1),filter .6s}
-.alb:hover img{transform:scale(1.04);filter:grayscale(0%) contrast(1.1)}
-.alb-info{padding:22px 22px 26px}
-.alb-genre{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.2em;color:rgba(245,240,232,.2);text-transform:uppercase;margin-bottom:6px}
-.alb-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;color:var(--ash);margin-bottom:4px}
-.alb-year{font-family:'DM Mono',monospace;font-size:8px;color:rgba(245,240,232,.16);letter-spacing:.1em}
-
-/* WEBDEV */
-.wv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
-.wv-vid{background:var(--ink)}
-.wv-vid video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;filter:grayscale(15%) contrast(1.1)}
-.wv-cards{background:var(--ink);padding:40px}
-.pj{padding:28px 0;border-bottom:1px solid var(--border)}
-.pj:first-child{padding-top:0}
-.pj:last-child{border-bottom:none;padding-bottom:0}
-.pj-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;font-style:italic;color:var(--ash);margin-bottom:8px}
-.pj-desc{font-family:'DM Mono',monospace;font-size:10px;line-height:1.8;color:rgba(245,240,232,.28);margin-bottom:14px}
-.pj-stack{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.pk{padding:3px 10px;border:1px solid var(--border);font-family:'DM Mono',monospace;font-size:8px;color:rgba(245,240,232,.22);letter-spacing:.1em}
-.pj-link{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .3s}
-.pj-link:hover{color:var(--ash)}
-
-/* CONTACT */
-#contact{padding:140px 56px 100px;overflow:hidden}
-.ghost{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(80px,14vw,200px);line-height:.85;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.05);white-space:nowrap;user-select:none;margin-bottom:-60px}
-.c-links{display:flex;gap:48px;flex-wrap:wrap;margin-top:48px}
-.c-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:rgba(245,240,232,.28);transition:color .4s;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-.c-link svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.2}
-.c-link:hover{color:var(--ash)}
-
-footer{position:relative;z-index:10;padding:36px 56px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-footer span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(245,240,232,.14);text-transform:uppercase}
-
-/* REVEAL */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1)}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
-.rv.vis{opacity:1;transform:none}
-
-@media(max-width:900px){
-  nav{padding:22px 24px}
-  .nav-links{display:none}
-  .nav-ham{display:flex}
-  .sec,#portfolio,#contact{padding:100px 24px}
-  #hero{padding:0 24px 64px}
-  .hero-bottom{left:24px;right:24px;bottom:64px}
-  #about-inner{grid-template-columns:1fr;gap:56px}
-  .about-caption{right:0}
-  .albums{grid-template-columns:1fr 1fr}
-  .pg.g4{grid-template-columns:1fr 1fr}
-  .pg.g3{grid-template-columns:1fr 1fr}
-  .wv{grid-template-columns:1fr}
-  .dyn-grid{grid-template-columns:1fr 1fr}
-  footer{padding:28px 24px;flex-direction:column;gap:8px}
+:root{
+  --bg:#080611;
+  --panel:#100c20;
+  --panel2:#17102c;
+  --deep:#35005E;
+  --neon:#A000FF;
+  --electric:#8000FF;
+  --text:#FFFFFF;
+  --muted:#b5aec9;
+  --line:#2b1d47;
+  --max:1380px;
 }
-@media(max-width:560px){
-  .albums{grid-template-columns:1fr}
-  .dyn-grid{grid-template-columns:1fr}
-  .hero-sub{display:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(var(--max),calc(100% - 72px));margin:auto}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Header Inteligente */
+header{position:fixed;top:0;left:0;right:0;z-index:40;height:76px;display:flex;align-items:center;transition:background .3s,border-color .3s,height .3s}
+header.scrolled{background:#080611e0;backdrop-filter:blur(16px);border-bottom:1px solid #A000FF26;height:68px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{font-family:"Space Grotesk";font-size:35px;line-height:1;font-weight:700;font-style:italic;letter-spacing:-7px;color:var(--neon);text-shadow:0 0 22px #A000FF66;padding-right:7px;transition:transform .25s}
+.brand:hover .brand-mark{transform:scale(1.06)}
+.brand-name{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--text)}
+.brand-sub{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.navlinks{display:flex;align-items:center;gap:30px;padding:11px 25px;border:1px solid #A000FF33;border-radius:999px;background:#0d091cc7;backdrop-filter:blur(16px)}
+.navlinks a{font-size:12px;color:#ebe7f7;transition:color .2s;position:relative}
+.navlinks a:hover,.navlinks a.active{color:var(--neon)}
+.navlinks a.active::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.cta{justify-self:end;display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--neon),var(--electric));color:var(--text);padding:7px 8px 7px 18px;border-radius:99px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border:1px solid #ffffff26;box-shadow:0 6px 22px #8000FF44;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px #A000FF77}
+.cta .circle,.round{display:grid;place-items:center;border-radius:50%;width:28px;height:28px;background:var(--bg);color:var(--text);font-size:15px;transition:transform .25s}
+.cta:hover .circle,.btn:hover .round{transform:rotate(45deg)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:50%;width:42px;height:42px}
+
+/* Hero */
+.hero{min-height:640px;height:min(800px,88vh);position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 68% 52%,#35005Eaa 0,transparent 46%),radial-gradient(circle at 20% 20%,#8000FF22 0,transparent 40%),linear-gradient(90deg,#080611 4%,#080611ea 39%,#08061194 65%,#080611b8 100%)}
+.hero-photo{position:absolute;z-index:-2;inset:0 0 0 36%;background-image:linear-gradient(90deg,#080611 0%,transparent 43%,#08061166 100%),linear-gradient(0deg,#080611 0%,transparent 25%),url("Sobre/representativa.png");background-size:cover;background-position:center 35%;opacity:.68;filter:grayscale(1) contrast(1.18)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(120deg,transparent 70%,#A000FF22 70.1%,transparent 70.3%),linear-gradient(90deg,transparent 0 48%,#ffffff0a 48.1%,transparent 48.3%);pointer-events:none}
+.hero-content{padding-top:80px;max-width:790px;position:relative}
+.eyebrow{font-size:11px;letter-spacing:.21em;text-transform:uppercase;color:#d6cff0;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.hero h1{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;font-size:clamp(48px,6.2vw,91px);font-weight:700;line-height:.91;letter-spacing:-.065em;max-width:780px;color:var(--text)}
+.hero h1 span{display:block;color:var(--neon);text-shadow:0 0 36px #A000FF55}
+.hero-copy{max-width:465px;font-size:14px;line-height:1.6;color:#dfd9f2;margin-top:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid #ffffff2b;background:#100c2099;color:var(--text);padding:7px 8px 7px 18px;border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--neon);background:#35005E55}
+.btn.primary{background:linear-gradient(135deg,var(--neon),var(--electric));color:var(--text);border-color:#ffffff33;box-shadow:0 6px 24px #8000FF55}
+.btn.primary:hover{box-shadow:0 10px 30px #A000FF88}
+.btn.primary .round{background:var(--bg);color:var(--text);border:none}
+.btn .round{width:27px;height:27px;border:1px solid #A000FF66;background:transparent;color:var(--neon)}
+.hero-stats{display:flex;gap:52px;margin-top:29px}
+.stat strong{display:block;font-size:19px;line-height:1.2;font-family:"Space Grotesk";color:var(--text)}
+.stat span{font-size:11px;color:var(--muted)}
+.hero-side{position:absolute;right:max(36px,calc((100vw - var(--max))/2));top:31%;font-size:9px;letter-spacing:.17em;line-height:2.1;color:#cfc7e8;text-transform:uppercase;border-left:1px solid var(--neon);padding-left:24px}
+.hero-side::before{content:"";position:absolute;left:-2px;top:0;width:3px;height:18px;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+.scroll-note{position:absolute;right:max(36px,calc((100vw - var(--max))/2));bottom:35px;display:flex;align-items:center;gap:14px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#cfc7e8}
+.scroll-icon{width:18px;height:28px;border:1px solid #A000FF99;border-radius:12px;display:grid;place-items:start center;padding-top:5px}
+.scroll-icon:after{content:"";width:2px;height:5px;background:var(--neon);border-radius:2px;animation:scroll 1.3s infinite}
+@keyframes scroll{to{transform:translateY(8px);opacity:0}}
+
+/* Seções & Cards */
+section{padding:34px 0 54px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 18px;flex-wrap:wrap}
+.section-head h2{font-family:"Space Grotesk";font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em;text-transform:uppercase;color:var(--text)}
+.section-head h2 span{color:var(--neon)}
+.section-head p{font-size:12px;color:var(--muted);margin-top:4px}
+.text-link{font-size:9px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:12px;white-space:nowrap;color:var(--text)}
+.text-link .round{width:23px;height:23px;border:1px solid #A000FF88;background:transparent;color:var(--neon)}
+
+.featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.project-card{
+  --mx:50%;--my:50%;
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+  background:radial-gradient(320px circle at var(--mx) var(--my), #A000FF24, transparent 70%),linear-gradient(180deg,#140f26,#0a0815);
+  min-width:0;
+  text-align:left;
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;
+}
+.project-card:hover{transform:translateY(-5px);border-color:var(--neon);box-shadow:0 14px 32px #35005E88}
+.project-image{height:clamp(150px,14vw,210px);overflow:hidden;background:#120d24;position:relative;width:100%}
+.project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .45s;filter:saturate(.92)}
+.project-card:hover .project-image img{transform:scale(1.06);filter:saturate(1.08)}
+.project-indicators{position:absolute;top:10px;right:10px;display:flex;gap:5px;z-index:2}
+.pill-indicator{background:#080611d9;backdrop-filter:blur(8px);border:1px solid #A000FF66;padding:3px 8px;border-radius:99px;font-size:9px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:4px}
+.project-badge{position:absolute;left:10px;bottom:10px;background:#35005Ee6;backdrop-filter:blur(8px);border:1px solid #A000FF88;padding:4px 9px;border-radius:99px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--text);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.project-card:hover .project-badge{opacity:1;transform:translateY(0)}
+.project-info{padding:13px 14px 15px;position:relative;flex:1;display:flex;flex-direction:column;width:100%}
+.project-type{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#c580ff;margin-bottom:5px;font-weight:700}
+.project-info h3{font-size:13px;font-weight:700;line-height:1.35;padding-right:28px;color:var(--text)}
+.project-info p{font-size:11px;line-height:1.45;color:var(--muted);margin-top:4px}
+.project-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.project-tags span{font-size:9px;color:#dfd9f2;background:#35005E55;border:1px solid #8000FF44;padding:2px 7px;border-radius:4px}
+.project-arrow{position:absolute;right:12px;top:13px;width:26px;height:26px;display:grid;place-items:center;border:1px solid #A000FF88;border-radius:50%;color:var(--neon);transition:background .2s,color .2s,transform .2s}
+.project-card:hover .project-arrow{background:var(--neon);color:var(--text);transform:rotate(45deg);box-shadow:0 0 12px var(--neon)}
+
+/* Controles de Busca e Alternância de Visualização */
+.categories{padding-top:24px}
+.filter-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-box{position:relative;flex:1;min-width:210px}
+.search-box input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:9px 16px 9px 36px;color:var(--text);font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-box input::placeholder{color:#8c82ab}
+.search-box input:focus{border-color:var(--neon);box-shadow:0 0 0 3px #A000FF22}
+.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2}
+
+.view-switcher{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.view-btn{background:transparent;border:none;color:var(--muted);padding:6px 11px;border-radius:99px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s}
+.view-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.view-btn.active{background:linear-gradient(135deg,var(--neon),var(--electric));color:var(--text);box-shadow:0 2px 10px #8000FF66}
+.view-btn:not(.active):hover{color:var(--text)}
+
+.results-bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;color:var(--muted)}
+.results-bar strong{color:var(--neon)}
+
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.category{display:flex;align-items:center;gap:11px;padding:14px 12px;min-height:62px;background:linear-gradient(135deg,#130e26,#0b0817);border:1px solid var(--line);border-radius:8px;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;text-align:left;color:var(--text)}
+.category:hover,.category.active{border-color:var(--neon);background:linear-gradient(135deg,#35005E88,#140e29);transform:translateY(-2px);box-shadow:0 8px 20px #35005E66}
+.category.active .cat-icon,.category:hover .cat-icon{color:var(--neon)}
+.cat-icon{width:22px;height:22px;display:grid;place-items:center;color:var(--text);flex-shrink:0}
+.cat-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.category strong{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--text)}
+.category .badge-count{font-size:9px;padding:1px 6px;border-radius:99px;background:#35005E88;color:#e4dcf8;font-weight:700}
+.category.active .badge-count{background:var(--neon);color:var(--text)}
+.category small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+
+/* Modo 1: Grade Padrão */
+#project-grid{margin-top:14px}
+#project-grid.view-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#project-grid.view-grid .project-image{height:210px}
+
+/* Modo 2: Masonry / Mosaico */
+#project-grid.view-masonry{column-count:4;column-gap:12px}
+#project-grid.view-masonry .project-card{break-inside:avoid;margin-bottom:12px;width:100%}
+#project-grid.view-masonry .project-image{height:auto;max-height:420px}
+#project-grid.view-masonry .project-image img{height:auto;object-fit:contain}
+
+/* Modo 3: Lista Editorial */
+#project-grid.view-list{display:flex;flex-direction:column;gap:8px}
+#project-grid.view-list .project-card{flex-direction:row;align-items:center;padding:8px}
+#project-grid.view-list .project-image{width:130px;height:82px;border-radius:6px;flex-shrink:0}
+#project-grid.view-list .project-badge{display:none}
+#project-grid.view-list .project-info{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:4px 42px 4px 16px}
+#project-grid.view-list .project-info-main{min-width:0;flex:1}
+#project-grid.view-list .project-info h3{padding-right:0;font-size:14px}
+#project-grid.view-list .project-info p{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px}
+#project-grid.view-list .project-tags{padding-top:0;margin-top:0;justify-content:flex-end}
+#project-grid.view-list .project-arrow{top:50%;transform:translateY(-50%);right:12px}
+#project-grid.view-list .project-card:hover .project-arrow{transform:translateY(-50%) rotate(45deg)}
+
+.empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:13px}
+.empty-state button{margin-top:12px;color:var(--text);background:var(--electric);border:none;padding:7px 16px;border-radius:99px;font-size:11px;font-weight:700}
+
+/* Sobre */
+.about{padding-top:24px;padding-bottom:70px}
+.about-grid{display:grid;grid-template-columns:1fr 1.08fr 1.18fr;gap:27px;align-items:center}
+.about-photo{height:240px;border-radius:9px;overflow:hidden;border:1px solid var(--line);position:relative;box-shadow:0 12px 30px #35005E44}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:contrast(1.06) saturate(.9);transition:transform .5s}
+.about-photo:hover img{transform:scale(1.04)}
+.about-copy h2{font-family:"Space Grotesk";font-size:clamp(21px,2vw,27px);line-height:1.08;text-transform:uppercase;letter-spacing:-.04em;margin-bottom:11px;color:var(--text)}
+.about-copy h2 span{color:var(--neon)}
+.about-copy p{font-size:12px;line-height:1.7;color:#d6cff0}
+.about-copy .btn{margin-top:14px;font-size:9px;padding-left:14px}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.skill{display:flex;align-items:center;gap:10px;min-height:58px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:10px;color:var(--text);background:var(--panel);transition:border-color .2s,transform .2s,background .2s}
+.skill:hover{border-color:var(--neon);background:#35005E66;transform:translateY(-2px)}
+.skill svg{width:22px;height:22px;stroke:var(--neon);fill:none;stroke-width:1.5;flex-shrink:0}
+
+/* Contato */
+.contact-box{border:1px solid #A000FF44;border-radius:12px;padding:32px;background:radial-gradient(ellipse at 100% 0,#A000FF33,transparent 55%),radial-gradient(ellipse at 0% 100%,#35005E88,transparent 60%),#0e0a1d;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copy-email{background:#16102b;border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:99px;font-size:11px;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
+.copy-email:hover{border-color:var(--neon);background:#35005E66}
+.copy-email.copied{border-color:var(--neon);color:var(--neon)}
+
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:10px}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-inner a:hover{color:var(--neon)}
+.hidden{display:none!important}
+
+/* Animação Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Modal / Lightbox com Carrossel & Player de Áudio */
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:#080611eb;backdrop-filter:blur(16px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal-dialog{width:min(1080px,100%);max-height:92vh;background:#0f0b1e;border:1px solid #A000FF44;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1.4fr 1fr;box-shadow:0 25px 80px #35005E99;transform:scale(.96) translateY(10px);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.modal-backdrop.open .modal-dialog{transform:scale(1) translateY(0)}
+.modal-media{background:#06040d;display:flex;flex-direction:column;justify-content:space-between;position:relative;min-height:380px;max-height:92vh;overflow:hidden}
+.modal-stage{flex:1;display:grid;place-items:center;position:relative;overflow:hidden;padding:12px}
+.modal-stage img{max-width:100%;max-height:68vh;object-fit:contain;display:block;border-radius:4px;transition:opacity .2s}
+.modal-nav{position:absolute;top:50%;left:14px;right:14px;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.modal-nav button{pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid #A000FF66;background:#080611d9;backdrop-filter:blur(8px);color:var(--text);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.modal-nav button:hover{border-color:var(--neon);background:var(--neon);color:var(--text)}
+.modal-thumbs{display:flex;gap:8px;padding:10px 14px;background:#0b0817;border-top:1px solid var(--line);overflow-x:auto;justify-content:center}
+.modal-thumb{width:54px;height:40px;border-radius:5px;overflow:hidden;border:2px solid transparent;opacity:.55;padding:0;background:var(--panel);flex-shrink:0;transition:opacity .2s,border-color .2s,transform .2s}
+.modal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-thumb.active,.modal-thumb:hover{opacity:1;border-color:var(--neon);transform:translateY(-1px)}
+
+.modal-body{padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;border-left:1px solid var(--line)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.modal-cat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--neon);font-weight:700}
+.modal-top-actions{display:flex;gap:8px;align-items:center}
+.modal-icon-btn{height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:11px;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,color .2s}
+.modal-icon-btn:hover,.modal-icon-btn.copied{border-color:var(--neon);color:var(--neon)}
+.modal-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:18px;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.modal-close:hover{border-color:var(--neon);color:var(--neon)}
+.modal-body h3{font-family:"Space Grotesk";font-size:25px;line-height:1.12;letter-spacing:-.03em;margin-bottom:10px;color:var(--text)}
+.modal-desc{font-size:13px;line-height:1.65;color:#dfd9f2;margin-bottom:18px}
+
+/* Player de Áudio Integrado */
+.audio-player{background:linear-gradient(135deg,#35005E66,#140f26);border:1px solid #A000FF66;border-radius:10px;padding:12px 14px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.audio-play-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--electric));color:var(--text);border:none;display:grid;place-items:center;font-weight:800;flex-shrink:0;box-shadow:0 4px 14px #A000FF66;transition:transform .2s}
+.audio-play-btn:hover{transform:scale(1.06)}
+.audio-track-info{flex:1;min-width:0}
+.audio-track-title{font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-track-sub{font-size:9px;color:#d099ff;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.audio-progress{width:100%;height:4px;background:#2b1d47;border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
+.audio-progress-fill{height:100%;width:0%;background:var(--neon);border-radius:99px;transition:width .1s linear}
+.audio-time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.modal-meta{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.modal-meta div span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:3px}
+.modal-meta div strong{font-size:12px;font-weight:600;color:var(--text)}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.modal-tags span{font-size:10px;padding:4px 10px;border-radius:99px;background:#35005E66;border:1px solid #8000FF55;color:var(--text)}
+.modal-footer{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+
+/* Drawer Lateral de Briefing Rápido */
+.drawer-backdrop{position:fixed;inset:0;z-index:110;background:#080611d9;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;z-index:111;width:min(440px,100%);background:#0e0a1d;border-left:1px solid #A000FF44;padding:28px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.drawer-backdrop.open .drawer-panel{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:20px}
+.drawer-head h3{font-family:"Space Grotesk";font-size:24px;line-height:1.1;letter-spacing:-.03em;color:var(--text)}
+.drawer-head h3 span{color:var(--neon)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;font-weight:700}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 13px;color:var(--text);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#8c82ab}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--neon);box-shadow:0 0 0 3px #A000FF22}
+.service-pills{display:flex;flex-wrap:wrap;gap:6px}
+.service-pill{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:99px;font-size:11px;transition:all .2s}
+.service-pill.active{background:linear-gradient(135deg,var(--neon),var(--electric));color:var(--text);border-color:transparent;font-weight:700;box-shadow:0 4px 12px #8000FF55}
+.drawer-actions{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.btn-whatsapp{background:linear-gradient(135deg,var(--neon),var(--electric));color:var(--text);border:1px solid #ffffff26;padding:12px 18px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px #8000FF55;transition:transform .2s,box-shadow .2s}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 10px 26px #A000FF88}
+
+@media(max-width:1050px){
+  .wrap{width:calc(100% - 44px)}
+  .navlinks{gap:20px;padding:11px 19px}
+  .hero h1{font-size:clamp(48px,7vw,76px)}
+  .hero-photo{left:30%;opacity:.48}
+  .hero-side{display:none}
+  .featured-grid,#project-grid.view-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #project-grid.view-masonry{column-count:2}
+  .project-image,#project-grid.view-grid .project-image{height:clamp(180px,28vw,260px)}
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .about-grid{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-column:1/-1}
+  .about-photo{height:260px}
+  .modal-dialog{grid-template-columns:1fr;max-height:92vh;overflow-y:auto}
+  .modal-stage img{max-height:42vh}
+  .modal-body{border-left:none;border-top:1px solid var(--line)}
+}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 34px)}
+  header{height:70px}
+  .nav{grid-template-columns:1fr auto}
+  .brand-mark{font-size:31px}
+  .brand-name{font-size:10px}
+  .brand-sub{font-size:9px}
+  .navlinks,.nav .cta{display:none}
+  .menu-toggle{display:block}
+  .hero{height:auto;min-height:740px;align-items:flex-end;padding-bottom:42px}
+  .hero-photo{inset:0;background-position:61% center;opacity:.42}
+  .hero::before{background:linear-gradient(0deg,#080611 0%,#080611e8 28%,#08061160 65%,#080611a0 100%)}
+  .hero-content{padding-top:125px}
+  .hero h1{font-size:clamp(44px,12vw,74px);letter-spacing:-.07em}
+  .hero-copy{font-size:13px;max-width:360px}
+  .hero-stats{gap:23px}
+  .scroll-note{display:none}
+  .featured-grid,#project-grid.view-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #project-grid.view-masonry{column-count:2;column-gap:9px}
+  .project-image,#project-grid.view-grid .project-image{height:140px}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .about-grid{grid-template-columns:1fr;gap:20px}
+  .skills-grid{grid-column:auto;grid-template-columns:repeat(2,1fr)}
+  #project-grid.view-list .project-tags,#project-grid.view-list .project-info p{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
+<div class="noise"></div>
 
-<div id="cur"><div id="cur-dot"></div></div>
-<div id="cur-ring"></div>
-<div id="noise"></div>
-
-<!-- LOADER -->
-<div id="loader">
-  <div class="l-name" id="ln1"><span>Marcelio</span></div>
-  <div class="l-name" id="ln2" style="margin-top:-6px"><span>Venancio</span></div>
-  <div class="l-bar"><div class="l-fill" id="lfill"></div></div>
-  <div class="l-num" id="lnum">0</div>
-</div>
-
-<!-- NAV -->
-<nav id="mainnav">
-  <a href="#hero" class="nav-logo">mv.</a>
-  <div class="nav-links">
-    <a href="#about">Sobre</a>
-    <a href="#portfolio">Portfólio</a>
-    <a href="#contact">Contato</a>
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Marcélio Venancio, início">
+      <span class="brand-mark">MV</span>
+      <span>
+        <span class="brand-name">Marcélio Venancio</span>
+        <span class="brand-sub">Design · Web · Fotografia · Criação Digital</span>
+      </span>
+    </a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a class="active" href="#inicio">Início</a>
+      <a href="#projetos">Destaques</a>
+      <a href="#explorar">Portfólio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button type="button" class="cta open-briefing">Vamos conversar <span class="circle">↗</span></button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
   </div>
-  <button class="nav-ham" onclick="document.getElementById('mmenu').classList.add('open')">
-    <span></span><span></span>
-  </button>
-</nav>
-<div id="mmenu">
-  <button id="mclose" onclick="document.getElementById('mmenu').classList.remove('open')">× fechar</button>
-  <a href="#about" onclick="document.getElementById('mmenu').classList.remove('open')">Sobre</a>
-  <a href="#portfolio" onclick="document.getElementById('mmenu').classList.remove('open')">Portfólio</a>
-  <a href="#contact" onclick="document.getElementById('mmenu').classList.remove('open')">Contato</a>
-</div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-inner">
-    <div class="hero-tag rv">// Arte &amp; Tecnologia — Goiânia, GO</div>
-    <h1 class="hero-title rv d1">
-      <strong>Marcelio</strong>
-      <em>Venancio</em>
-    </h1>
-  </div>
-  <div class="hero-bottom">
-    <p class="hero-sub rv d2">Diretor de arte,<br>músico e<br>desenvolvedor.</p>
-    <div class="scroll-hint rv d3">
-      <div class="scroll-line"></div>
-      scroll
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow"><span class="dot"></span> Disponível para novos projetos</div>
+      <h1>Ideias que <span>ganham forma.</span></h1>
+      <p class="hero-copy">Design, desenvolvimento, fotografia e experiências digitais para transformar ideias em projetos reais.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#explorar">⌘ &nbsp; Explorar portfólio <span class="round">↗</span></a>
+        <button type="button" class="btn open-briefing">✦ &nbsp; Iniciar orçamento</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>+50</strong><span>Projetos realizados</span></div>
+        <div class="stat"><strong>5</strong><span>Áreas de atuação</span></div>
+        <div class="stat"><strong>100%</strong><span>Foco em resultados</span></div>
+      </div>
     </div>
+  </div>
+  <div class="hero-side">Design<br>Web & UX<br>Fotografia<br>Direção de Arte</div>
+  <a class="scroll-note" href="#projetos">Rolar para explorar <span class="scroll-icon"></span></a>
+</section>
+
+<section id="projetos" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Projetos em <span>destaque</span></h2>
+        <p>Clique em qualquer card para abrir a galeria completa e os detalhes do projeto.</p>
+      </div>
+      <a class="text-link" href="#explorar">Ver todos os projetos <span class="round">→</span></a>
+    </div>
+    <div class="featured-grid" id="featured-grid"></div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="sec">
-  <div id="about-inner">
-    <div class="about-frame rv">
-      <div class="about-img-wrap">
-        <img id="about-img" src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/img1.png?raw=true" alt="Marcelio Venancio">
+<section class="categories reveal" id="explorar">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Explorar por <span>categoria</span></h2>
+        <p>Filtre por especialidade, busque ou alterne o modo de visualização</p>
       </div>
-      <div class="about-caption">Goiânia, GO<br>Art Director<br>Developer</div>
-    </div>
-    <div class="rv d1">
-      <div class="eyebrow">— Sobre</div>
-      <h2 class="sec-title">Quem<br><em>sou eu</em></h2>
-      <div class="about-text">
-        <p>Músico, fotógrafo e desenvolvedor. A minha jornada é a fusão entre a <em>precisão técnica do código</em> e a liberdade da arte visual.</p>
-        <p>Especialista em manipulação de imagem — materializo conceitos abstratos em <strong>identidades visuais que contam histórias</strong>.</p>
-      </div>
-      <div class="divider"></div>
-      <div class="skills">
-        <div class="stag">Direção de Arte</div><div class="stag">Photoshop</div>
-        <div class="stag">Fotografia</div><div class="stag">Web Dev</div>
-        <div class="stag">Design Gráfico</div><div class="stag">Música</div>
-        <div class="stag">Next.js</div><div class="stag">Three.js</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="mq-wrap">
-  <div class="mq-track">
-    <span>Direção de Arte</span><span>·</span><span>Fotografia</span><span>·</span>
-    <span>Web Development</span><span>·</span><span>Design Gráfico</span><span>·</span>
-    <span>Música</span><span>·</span><span>Manipulação Digital</span><span>·</span>
-    <span>Direção de Arte</span><span>·</span><span>Fotografia</span><span>·</span>
-    <span>Web Development</span><span>·</span><span>Design Gráfico</span><span>·</span>
-    <span>Música</span><span>·</span><span>Manipulação Digital</span><span>·</span>
-  </div>
-</div>
-
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <div class="rv">
-    <div class="eyebrow">— Portfólio</div>
-    <h2 class="sec-title">Trabalhos<br><em>selecionados</em></h2>
-  </div>
-  <div class="rv d1">
-    <div class="pf-nav">
-      <button class="pf-btn on" onclick="pfTab('arte',this)">Dir. Arte</button>
-      <button class="pf-btn" onclick="pfTab('design',this)">Design</button>
-      <button class="pf-btn" onclick="pfTab('foto',this)">Fotografia</button>
-      <button class="pf-btn" onclick="pfTab('web',this)">Web Dev</button>
-      <button class="pf-btn" onclick="pfTab('projetos',this)">Projetos</button>
-    </div>
-
-    <!-- DIR ARTE -->
-    <div class="pf-pane on" id="pf-arte">
-      <div class="albums">
-        <div class="alb"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DIRE%C3%87%C3%83O%20ARTE/THE%20HUMAN%20VESSEL.png?raw=true" alt=""><div class="alb-info"><div class="alb-genre">Atmospheric Progressive Metal</div><div class="alb-title">The Human Vessel</div><div class="alb-year">2025 — 5 faixas</div></div></div>
-        <div class="alb"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DIRE%C3%87%C3%83O%20ARTE/ASHES%20STILL%20REMEMBER.png?raw=true" alt=""><div class="alb-info"><div class="alb-genre">Atmospheric Gothic Doom</div><div class="alb-title">Ashes Still Remember</div><div class="alb-year">2026 — Em desenvolvimento</div></div></div>
-        <div class="alb"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DIRE%C3%87%C3%83O%20ARTE/LIMEN.png?raw=true" alt=""><div class="alb-info"><div class="alb-genre">Liminal Identity</div><div class="alb-title">LIMEN</div><div class="alb-year">2027 — Conceito</div></div></div>
-      </div>
-      <div class="pg g3" style="margin-top:1px">
-        <div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DIRE%C3%87%C3%83O%20ARTE/PHOTOSHOP%20(3).jpg?raw=true" alt=""><div class="pi-lbl">Manipulação Digital</div></div>
-        <div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DIRE%C3%87%C3%83O%20ARTE/PHOTOSHOP%20(3).png?raw=true" alt=""><div class="pi-lbl">Arte Digital</div></div>
-        <div class="pi" style="display:flex;align-items:center;justify-content:center"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:rgba(245,240,232,.08)">em breve</span></div>
-      </div>
-    </div>
-
-    <!-- DESIGN -->
-    <div class="pf-pane" id="pf-design">
-      <div class="sec-sub">Social Media &amp; Flyers</div>
-      <div class="pg g4"><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DESIGN/A%20(1).png?raw=true" alt=""><div class="pi-lbl">Gastronomia</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DESIGN/B%20(1).png?raw=true" alt=""><div class="pi-lbl">Barber Shop</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DESIGN/D%20(2).png?raw=true" alt=""><div class="pi-lbl">Fast Food</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DESIGN/B%20(5).png?raw=true" alt=""><div class="pi-lbl">Datas Comemorativas</div></div></div>
-      <div class="sec-sub">Quadros Decorativos</div>
-      <div class="pg g3"><div class="pi" style="aspect-ratio:auto"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/Quadros/Quadros%201%20(2).jpg?raw=true" alt="" style="height:auto;aspect-ratio:auto"><div class="pi-lbl">Abstrato</div></div><div class="pi" style="aspect-ratio:auto"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/Quadros/Quadros%201%20(3).jpg?raw=true" alt="" style="height:auto;aspect-ratio:auto"><div class="pi-lbl">Natureza</div></div><div class="pi" style="aspect-ratio:auto"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/Quadros/Quadros%203%20(2).jpg?raw=true" alt="" style="height:auto;aspect-ratio:auto"><div class="pi-lbl">Minimalista</div></div></div>
-      <div class="sec-sub">Branding &amp; Logos</div>
-      <div class="pg g2" style="max-width:500px"><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DESIGN/I%20(1).jpg?raw=true" alt=""><div class="pi-lbl">Logo Burguer</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/DESIGN/I%20(2).jpg?raw=true" alt=""><div class="pi-lbl">Logo House</div></div></div>
-    </div>
-
-    <!-- FOTO -->
-    <div class="pf-pane" id="pf-foto">
-      <div class="sec-sub">Retratos &amp; Ensaios</div>
-      <div class="pg g4"><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/FOTOGRAFIA/A%20(2).jpg?raw=true" alt=""><div class="pi-lbl">Casal / Rio</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/FOTOGRAFIA/B%20(1).jpg?raw=true" alt=""><div class="pi-lbl">Ensaio Noiva</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/FOTOGRAFIA/B%20(3).jpg?raw=true" alt=""><div class="pi-lbl">Natural</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/FOTOGRAFIA/D%20(1).jpg?raw=true" alt=""><div class="pi-lbl">Praia</div></div></div>
-      <div class="sec-sub">Social &amp; Coletivo</div>
-      <div class="pg g2" style="max-width:600px"><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/FOTOGRAFIA/C%20(5).jpg?raw=true" alt=""><div class="pi-lbl">Banda</div></div><div class="pi"><img src="https://github.com/Goguenblouts/SiteMarcelio/blob/main/FOTOGRAFIA/C%20(3).jpg?raw=true" alt=""><div class="pi-lbl">Evento</div></div></div>
-    </div>
-
-    <!-- WEB DEV -->
-    <div class="pf-pane" id="pf-web">
-      <div class="wv">
-        <div class="wv-vid"><video autoplay muted loop playsinline><source src="https://github.com/Goguenblouts/SiteMarcelio/blob/23fcb6101a673ce0facb8db73ecafcef746d4359/video%20dev%20web.mp4?raw=true" type="video/mp4"></video></div>
-        <div class="wv-cards">
-          <div class="pj"><div class="pj-name">Corte &amp; Arte</div><div class="pj-desc">Landing page para barbearia com agendamento, galeria e identidade visual.</div><div class="pj-stack"><span class="pk">Next.js</span><span class="pk">Tailwind</span><span class="pk">Vercel</span></div><a href="https://barbeariacortearte.vercel.app/" target="_blank" class="pj-link">Visitar projeto →</a></div>
-          <div class="pj"><div class="pj-name">Este Portfólio</div><div class="pj-desc">WebGL GLSL shader, cursor com blend mode exclusion, noise animado.</div><div class="pj-stack"><span class="pk">Three.js</span><span class="pk">GLSL</span><span class="pk">Vanilla JS</span></div></div>
+      <div class="filter-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="project-search" placeholder="Buscar projeto, área ou ferramenta..." aria-label="Buscar projetos">
+        </div>
+        <div class="view-switcher" role="group" aria-label="Modo de visualização">
+          <button type="button" class="view-btn active" data-view="grid" title="Grade padrão">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Grade
+          </button>
+          <button type="button" class="view-btn" data-view="masonry" title="Mosaico com proporção original">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="10"/><rect x="14" y="3" width="7" height="6"/><rect x="14" y="13" width="7" height="8"/><rect x="3" y="17" width="7" height="4"/></svg>
+            Mosaico
+          </button>
+          <button type="button" class="view-btn" data-view="list" title="Lista editorial">
+            <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            Lista
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- PROJETOS DINÂMICOS -->
-    <div class="pf-pane" id="pf-projetos">
-      <div class="dyn-grid" id="dyn-grid">
-        <div class="dyn-empty">Carregando projetos...</div>
+    <div class="category-grid" id="category-grid" role="group" aria-label="Filtrar projetos"></div>
+    <div class="results-bar">
+      <span id="results-count"></span>
+      <span>Dica: use as setas <strong>← →</strong> do teclado dentro do projeto</span>
+    </div>
+    <div id="project-grid" class="view-grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="about reveal" id="sobre">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Sobre mim</h2></div></div>
+    <div class="about-grid">
+      <div class="about-photo"><img src="Sobre/representativa.png" alt="Retrato de Marcélio Venancio" loading="lazy"></div>
+      <div class="about-copy">
+        <h2>Criatividade, técnica<br>e <span>propósito.</span></h2>
+        <p>Sou Marcélio Venancio, designer, desenvolvedor, fotógrafo e criador digital. Combino estética apurada e desenvolvimento funcional para transformar ideias em identidades visuais, interfaces e narrativas que conectam.</p>
+        <button type="button" class="btn open-briefing">Iniciar um projeto <span class="round">→</span></button>
+      </div>
+      <div class="skills-grid">
+        <div class="skill"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11Z"/><path d="m14.5 6.5 3 3"/></svg>Design Gráfico</div>
+        <div class="skill"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>Desenvolvimento Web</div>
+        <div class="skill"><svg viewBox="0 0 24 24"><path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10h20V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="4"/></svg>Fotografia</div>
+        <div class="skill"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>Identidade Visual</div>
+        <div class="skill"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9l3 3-3 3M13 15h3"/></svg>Direção de Arte</div>
+        <div class="skill"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>UX/UI Design</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="ghost">Contato</div>
-  <div style="position:relative;z-index:2" class="rv">
-    <div class="eyebrow">— Vamos conversar</div>
-    <h2 class="sec-title" style="margin-bottom:0">Fala<br><em>comigo</em></h2>
-    <div class="c-links">
-      <a href="https://wa.me/+5562986369673" target="_blank" class="c-link"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>WhatsApp</a>
-      <a href="https://instagram.com/marcelio_venancio/" target="_blank" class="c-link"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
-      <a href="https://linkedin.com/in/marcelio-venancio-87a417254/" target="_blank" class="c-link"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+<section id="contato" class="reveal" style="padding:10px 0 65px">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Tem um projeto em mente?</div>
+        <h2 style="font:700 clamp(26px,4vw,42px) 'Space Grotesk';letter-spacing:-.05em;color:var(--text)">Vamos criar algo <span style="color:var(--neon)">incrível.</span></h2>
+        <p style="color:var(--muted);font-size:12px;margin-top:7px">Envie um briefing rápido ou copie o e-mail direto.</p>
+      </div>
+      <div class="contact-actions">
+        <button class="copy-email" id="copy-email" type="button" data-email="contato@marceliovenancio.com">
+          <span>📋</span> <span id="copy-label">contato@marceliovenancio.com</span>
+        </button>
+        <button type="button" class="btn primary open-briefing">Montar briefing rápido <span class="round">↗</span></button>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <span>Marcelio Venancio — 2024</span>
-  <span>Goiânia, GO</span>
+  <div class="wrap footer-inner">
+    <span>© 2026 Marcélio Venancio. Todos os direitos reservados.</span>
+    <span>Design · Web · Fotografia · Criação digital</span>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
 </footer>
 
+<!-- Modal Interativo com Galeria Múltipla, Áudio e Deep Link -->
+<div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-dialog">
+    <div class="modal-media">
+      <div class="modal-stage">
+        <img id="modal-img" src="" alt="">
+        <div class="modal-nav">
+          <button type="button" id="modal-prev" aria-label="Anterior">←</button>
+          <button type="button" id="modal-next" aria-label="Próximo">→</button>
+        </div>
+      </div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="modal-top">
+          <span class="modal-cat" id="modal-cat">Categoria</span>
+          <div class="modal-top-actions">
+            <button type="button" class="modal-icon-btn" id="modal-share" title="Copiar link direto deste projeto">🔗 Compartilhar</button>
+            <button type="button" class="modal-close" id="modal-close" aria-label="Fechar janela">×</button>
+          </div>
+        </div>
+        <h3 id="modal-title">Título do Projeto</h3>
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <!-- Player de Áudio -->
+        <div class="audio-player hidden" id="modal-audio-box">
+          <button type="button" class="audio-play-btn" id="audio-play-btn" aria-label="Tocar ou pausar faixa">▶</button>
+          <div class="audio-track-info">
+            <div class="audio-track-sub">Trilha / Lançamento vinculado</div>
+            <div class="audio-track-title" id="audio-track-title">Faixa</div>
+            <div class="audio-progress" id="audio-progress">
+              <div class="audio-progress-fill" id="audio-progress-fill"></div>
+            </div>
+          </div>
+          <span class="audio-time" id="audio-time">0:00</span>
+          <audio id="modal-audio" preload="metadata"></audio>
+        </div>
+
+        <div class="modal-meta">
+          <div><span>Área</span><strong id="modal-area"></strong></div>
+          <div><span>Ano</span><strong id="modal-year"></strong></div>
+        </div>
+        <div class="modal-tags" id="modal-tags"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn primary" id="modal-cta">Solicitar projeto similar <span class="round">↗</span></button>
+        <a class="btn" id="modal-raw" href="" target="_blank" rel="noopener">Imagem original</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer Lateral de Briefing Rápido -->
+<div class="drawer-backdrop" id="briefing-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-panel">
+    <div>
+      <div class="drawer-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px"><span class="dot"></span> Briefing rápido</div>
+          <h3 id="drawer-title">Conte sobre o seu <span>projeto.</span></h3>
+        </div>
+        <button type="button" class="modal-close" id="drawer-close" aria-label="Fechar briefing">×</button>
+      </div>
+
+      <form id="briefing-form">
+        <div class="form-group">
+          <label>Qual área você precisa?</label>
+          <div class="service-pills" id="service-pills">
+            <button type="button" class="service-pill active" data-service="Branding & Identidade Visual">Branding</button>
+            <button type="button" class="service-pill" data-service="Web & UX/UI Design">Site / UX/UI</button>
+            <button type="button" class="service-pill" data-service="Direção de Arte / Capa">Direção de Arte</button>
+            <button type="button" class="service-pill" data-service="Design Gráfico / Campanha">Design Gráfico</button>
+            <button type="button" class="service-pill" data-service="Fotografia">Fotografia</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="client-name">Seu nome ou marca</label>
+          <input type="text" id="client-name" placeholder="Ex: João Silva / Studio X" required>
+        </div>
+
+        <div class="form-group">
+          <label for="client-idea">Resumo da ideia e prazo estimado</label>
+          <textarea id="client-idea" rows="4" placeholder="Descreva rapidamente o objetivo do projeto..." required></textarea>
+        </div>
+
+        <div class="drawer-actions">
+          <button type="submit" class="btn-whatsapp">Enviar briefing via WhatsApp ↗</button>
+          <button type="button" class="btn" id="send-email-briefing" style="justify-content:center">Enviar por E-mail</button>
+        </div>
+      </form>
+    </div>
+    <p style="font-size:10px;color:var(--muted);margin-top:20px">Resposta geralmente em até 24h úteis.</p>
+  </div>
+</div>
+
 <script>
-/* CURSOR */
-let cx=innerWidth/2,cy=innerHeight/2,rx=cx,ry=cy;
-const cur=document.getElementById('cur');
-const ring=document.getElementById('cur-ring');
-document.addEventListener('mousemove',e=>{
-  cx=e.clientX;cy=e.clientY;
-  cur.style.left=(cx-4)+'px';cur.style.top=(cy-4)+'px';
-});
-(function ar(){
-  rx+=(cx-18-rx)*.1;ry+=(cy-18-ry)*.1;
-  ring.style.left=rx+'px';ring.style.top=ry+'px';
-  requestAnimationFrame(ar);
-})();
-document.querySelectorAll('a,button,.alb,.pi,.dyn-item,.stag').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('on-link'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('on-link'));
-});
+const WHATSAPP_NUMBER = "5562986369673";
+const CONTACT_EMAIL = "contato@marceliovenancio.com";
 
-/* LOADER */
-(function(){
-  setTimeout(()=>document.getElementById('ln1').classList.add('in'),200);
-  setTimeout(()=>document.getElementById('ln2').classList.add('in'),500);
-  let p=0;
-  const fill=document.getElementById('lfill'),num=document.getElementById('lnum');
-  const iv=setInterval(()=>{
-    p+=Math.random()*3+.5;
-    if(p>=100){p=100;clearInterval(iv);}
-    fill.style.height=p+'%';
-    num.textContent=Math.floor(p);
-    if(p>=100){
-      setTimeout(()=>{
-        document.getElementById('loader').classList.add('gone');
-        document.querySelectorAll('.rv').forEach(el=>setTimeout(()=>el.classList.add('vis'),300));
-      },600);
-    }
-  },50);
-})();
+const PROJECTS = [
+  {
+    id: "id-visual-01",
+    title: "Design & Identidade Visual",
+    category: "branding",
+    categoryLabel: "Branding & Embalagem",
+    shortDesc: "Identidade visual, conceitos e materiais gráficos",
+    fullDesc: "Desenvolvimento completo de sistema de identidade visual, explorando tipografia proprietária, paleta cromática de alto contraste e aplicações em embalagens e pontos de contato.",
+    images: ["DESIGN/A%20(1).png", "DESIGN/D%20(2).png"],
+    year: "2026",
+    tags: ["Identidade Visual", "Embalagem", "Branding"],
+    featured: true
+  },
+  {
+    id: "campanhas-01",
+    title: "Campanhas & Materiais",
+    category: "design",
+    categoryLabel: "Design Gráfico",
+    shortDesc: "Peças gráficas, comunicação e direção de arte",
+    fullDesc: "Criação de peças promocionais e campanhas visuais pensadas para alto impacto e clareza na comunicação digital e impressa.",
+    images: ["DESIGN/B%20(1).png", "DESIGN/B%20(5).png"],
+    year: "2026",
+    tags: ["Social Media", "Composição", "Campanha"],
+    featured: true
+  },
+  {
+    id: "ashes-still-remember",
+    title: "Ashes Still Remember",
+    category: "art",
+    categoryLabel: "Direção de Arte",
+    shortDesc: "Conceito visual e arte de projeto musical",
+    fullDesc: "Direção de arte, manipulação fotográfica e atmosfera visual desenvolvida para lançamento musical, traduzindo a sonoridade em narrativa estética.",
+    images: ["DIREÇÃO%20ARTE/ASHES%20STILL%20REMEMBER.png"],
+    year: "2026",
+    tags: ["Capa de Álbum", "Manipulação", "Direção de Arte"],
+    featured: true
+  },
+  {
+    id: "adelino-ux",
+    title: "Experiências Digitais — Adelino",
+    category: "web",
+    categoryLabel: "Web & UX/UI Design",
+    shortDesc: "Interfaces, protótipos e experiências web",
+    fullDesc: "Arquitetura de informação, design de interface (UI) e prototipação focada em usabilidade, navegação fluida e conversão.",
+    images: ["adelino%20ux.png", "parada%20ux.png"],
+    year: "2026",
+    tags: ["Figma", "UX/UI", "Interface Web"],
+    featured: true
+  },
+  {
+    id: "the-human-vessel",
+    title: "The Human Vessel",
+    category: "art",
+    categoryLabel: "Direção de Arte",
+    shortDesc: "Arte de álbum e universo visual",
+    fullDesc: "Construção de identidade estética e capa oficial para o lançamento 'The Human Vessel', unindo texturas orgânicas, iluminação dramática e tipografia.",
+    images: ["DIREÇÃO%20ARTE/THE%20HUMAN%20VESSEL.png"],
+    year: "2026",
+    tags: ["Identidade Musical", "Cover Art", "Compositing"],
+    featured: false
+  },
+  {
+    id: "limen",
+    title: "LIMEN",
+    category: "art",
+    categoryLabel: "Direção de Arte",
+    shortDesc: "Conceito visual de projeto musical",
+    fullDesc: "Exploração minimalista e atmosférica sobre limiares visuais, luz e sombra para projeto fonográfico.",
+    images: ["DIREÇÃO%20ARTE/LIMEN.png"],
+    year: "2025",
+    tags: ["Direção de Arte", "Conceito Visual", "Tipografia"],
+    featured: false
+  },
+  {
+    id: "pecas-graficas-02",
+    title: "Peças Gráficas & Editorial",
+    category: "design",
+    categoryLabel: "Design Gráfico",
+    shortDesc: "Composição, cor e comunicação visual",
+    fullDesc: "Estudo de grid, hierarquia tipográfica e contraste cromático aplicado a materiais de divulgação digital.",
+    images: ["DESIGN/B%20(5).png"],
+    year: "2025",
+    tags: ["Grid", "Tipografia", "Design Gráfico"],
+    featured: false
+  },
+  {
+    id: "identidade-marca-02",
+    title: "Sistema de Marca",
+    category: "branding",
+    categoryLabel: "Branding",
+    shortDesc: "Exploração de linguagem e marca",
+    fullDesc: "Construção de símbolo, assinatura visual e diretrizes de aplicação para posicionamento consistente de marca.",
+    images: ["DESIGN/D%20(2).png"],
+    year: "2025",
+    tags: ["Logotipo", "Brandbook", "Identidade"],
+    featured: false
+  },
+  {
+    id: "ensaio-fotografico-01",
+    title: "Ensaio Fotográfico",
+    category: "photo",
+    categoryLabel: "Fotografia",
+    shortDesc: "Luz, composição e atmosfera",
+    fullDesc: "Direção de cena, captação e tratamento de cor (color grading) focado em expressão e profundidade de campo.",
+    images: ["FOTOGRAFIA/A%20(2).jpg", "FOTOGRAFIA/B%20(1).jpg"],
+    year: "2025",
+    tags: ["Retrato", "Color Grading", "Direção"],
+    featured: false
+  },
+  {
+    id: "fotografia-autoral-01",
+    title: "Fotografia Autoral",
+    category: "photo",
+    categoryLabel: "Fotografia",
+    shortDesc: "Registro visual e narrativa",
+    fullDesc: "Série autoral explorando enquadramentos urbanos, contrastes naturais e narrativa documental.",
+    images: ["FOTOGRAFIA/B%20(1).jpg"],
+    year: "2025",
+    tags: ["Autoral", "Luz Natural", "Ensaio"],
+    featured: false
+  },
+  {
+    id: "parada-ux",
+    title: "Interface Digital — Parada",
+    category: "web",
+    categoryLabel: "Web & UX/UI Design",
+    shortDesc: "Fluxos e organização de conteúdo",
+    fullDesc: "Design de interface responsiva e estruturação de experiência do usuário com foco em clareza visual e performance.",
+    images: ["parada%20ux.png"],
+    year: "2026",
+    tags: ["UI Design", "Prototipação", "Web"],
+    featured: false
+  }
+];
 
-/* HERO GLSL */
-(function(){
-  const cv=document.getElementById('hero-canvas');
-  const gl=cv.getContext('webgl');
-  if(!gl)return;
-  const rz=()=>{cv.width=innerWidth;cv.height=innerHeight;gl.viewport(0,0,cv.width,cv.height);};
-  rz();window.addEventListener('resize',rz);
-  const vs=`attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0,1);}`;
-  const fs=`precision mediump float;varying vec2 v;uniform float t;uniform vec2 m;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.3;a*=.5;}return v;}
-void main(){
-  vec2 uv=v+(m-.5)*.04;
-  float n1=fbm(uv*3.+t*.06);float n2=fbm(uv*5.-t*.04+n1);float c=fbm(uv*2.+n2+t*.03);
-  vec3 a=vec3(.047,.043,.059),b=vec3(.085,.13,.085),d=vec3(.17,.11,.09);
-  vec3 col=mix(a,mix(b,d,c*c),n1*n2);
-  col*=smoothstep(.9,.3,length(v-.5)*1.6)*.7+.3;
-  gl_FragColor=vec4(col,1.);
-}`;
-  function mk(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
-  const pg=gl.createProgram();
-  gl.attachShader(pg,mk(gl.VERTEX_SHADER,vs));
-  gl.attachShader(pg,mk(gl.FRAGMENT_SHADER,fs));
-  gl.linkProgram(pg);gl.useProgram(pg);
-  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  const al=gl.getAttribLocation(pg,'a');
-  gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const tl=gl.getUniformLocation(pg,'t'),ml=gl.getUniformLocation(pg,'m');
-  let mx=.5,my=.5,smx=.5,smy=.5;
-  document.addEventListener('mousemove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;});
-  let tf=0;
-  (function fr(){requestAnimationFrame(fr);tf+=.5;smx+=(mx-smx)*.03;smy+=(my-smy)*.03;gl.uniform1f(tl,tf);gl.uniform2f(ml,smx,smy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);})();
-})();
+const CATEGORIES = [
+  { id: "all", name: "Todos", sub: "Portfólio completo", icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
+  { id: "branding", name: "Branding", sub: "Identidade visual", icon: '<path d="M20.6 13.4 13 21l-10-10 7.6-7.6a2 2 0 0 1 1.4-.6H20v8.1a3 3 0 0 1-.9 2.5Z"/><circle cx="16.5" cy="7.5" r="1.2"/>' },
+  { id: "design", name: "Design Gráfico", sub: "Materiais e campanhas", icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>' },
+  { id: "art", name: "Direção de Arte", sub: "Capas e conceitos", icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/>' },
+  { id: "web", name: "Web & UX/UI", sub: "Sites e interfaces", icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+  { id: "photo", name: "Fotografia", sub: "Retratos e ensaios", icon: '<path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="4"/>' }
+];
 
-/* TABS */
-function pfTab(id,btn){
-  document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('on'));
-  document.querySelectorAll('.pf-pane').forEach(p=>p.classList.remove('on'));
-  btn.classList.add('on');
-  document.getElementById('pf-'+id).classList.add('on');
-  if(id==='projetos')loadDynProjects();
+let activeFilter = "all";
+let searchQuery = "";
+let currentView = "grid";
+let visibleList = [...PROJECTS];
+let currentProjectIndex = 0;
+let currentSlideIndex = 0;
+
+function createCardHTML(project) {
+  const imgs = project.images || [project.image];
+  const indicators = [];
+  if (imgs.length > 1) indicators.push(`<span class="pill-indicator">❐ ${imgs.length}</span>`);
+  if (project.audio) indicators.push(`<span class="pill-indicator">♪ Áudio</span>`);
+
+  return `
+    <button type="button" class="project-card" data-id="${project.id}" aria-label="Ver detalhes de ${project.title}">
+      <div class="project-image">
+        <img src="${imgs[0]}" alt="${project.title}" loading="lazy">
+        ${indicators.length ? `<div class="project-indicators">${indicators.join("")}</div>` : ""}
+        <span class="project-badge">Ver estudo de caso</span>
+      </div>
+      <div class="project-info">
+        <div class="project-info-main">
+          <div class="project-type">${project.categoryLabel}</div>
+          <h3>${project.title}</h3>
+          <p>${project.shortDesc}</p>
+        </div>
+        <div class="project-tags">
+          ${project.tags.slice(0, 2).map(t => `<span>${t}</span>`).join("")}
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+    </button>
+  `;
 }
 
-/* DYNAMIC PROJECTS */
-async function loadDynProjects(){
-  const grid=document.getElementById('dyn-grid');
-  grid.innerHTML='<div class="dyn-empty">Carregando...</div>';
-  try{
-    const r=await fetch('https://raw.githubusercontent.com/goguenblouts/SiteMarcelio/main/projetos.json?t='+Date.now());
-    if(!r.ok)throw new Error();
-    const data=await r.json();
-    if(!data.length){grid.innerHTML='<div class="dyn-empty">Nenhum projeto adicionado ainda.</div>';return;}
-    grid.innerHTML=data.map(p=>`
-      <div class="dyn-item">
-        ${p.img?`<img src="${p.img}" alt="${p.title||''}">`:'<div style="width:100%;aspect-ratio:1;background:var(--surface)"></div>'}
-        <div class="dyn-over">
-          <div class="dyn-name">${p.title||''}</div>
-          ${p.desc?`<div class="dyn-desc">${p.desc}</div>`:''}
-          ${p.stack&&p.stack.length?`<div class="dyn-stack">${p.stack.map(s=>`<span class="dyn-stk">${s}</span>`).join('')}</div>`:''}
-          ${p.link?`<a href="${p.link}" target="_blank" class="dyn-link">Ver projeto →</a>`:''}
-        </div>
-      </div>`).join('');
-    grid.querySelectorAll('.dyn-item').forEach(el=>{
-      el.addEventListener('mouseenter',()=>document.body.classList.add('on-link'));
-      el.addEventListener('mouseleave',()=>document.body.classList.remove('on-link'));
+function renderFeatured() {
+  document.getElementById("featured-grid").innerHTML =
+    PROJECTS.filter(p => p.featured).map(createCardHTML).join("");
+}
+
+function renderCategories() {
+  const container = document.getElementById("category-grid");
+  container.innerHTML = CATEGORIES.map(cat => {
+    const count = cat.id === "all"
+      ? PROJECTS.length
+      : PROJECTS.filter(p => p.category === cat.id).length;
+    return `
+      <button type="button" class="category ${cat.id === activeFilter ? "active" : ""}" data-filter="${cat.id}">
+        <span class="cat-icon"><svg viewBox="0 0 24 24">${cat.icon}</svg></span>
+        <span>
+          <strong>${cat.name} <span class="badge-count">${count}</span></strong>
+          <small>${cat.sub}</small>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".category").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      renderCategories();
+      renderPortfolioGrid();
     });
-  } catch(e){
-    grid.innerHTML='<div class="dyn-empty" style="color:rgba(245,240,232,.2)">Erro ao carregar. Verifique se projetos.json existe no repositório.</div>';
+  });
+}
+
+function renderPortfolioGrid() {
+  const grid = document.getElementById("project-grid");
+  const counter = document.getElementById("results-count");
+  const q = searchQuery.trim().toLowerCase();
+
+  visibleList = PROJECTS.filter(p => {
+    const matchCat = activeFilter === "all" || p.category === activeFilter;
+    const matchQuery = !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.categoryLabel.toLowerCase().includes(q) ||
+      p.shortDesc.toLowerCase().includes(q) ||
+      p.tags.some(t => t.toLowerCase().includes(q));
+    return matchCat && matchQuery;
+  });
+
+  counter.innerHTML = `Exibindo <strong>${visibleList.length}</strong> de ${PROJECTS.length} projetos`;
+
+  if (!visibleList.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        Nenhum projeto encontrado para "${searchQuery}".<br>
+        <button type="button" id="reset-filters">Limpar filtros</button>
+      </div>
+    `;
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      activeFilter = "all";
+      searchQuery = "";
+      document.getElementById("project-search").value = "";
+      renderCategories();
+      renderPortfolioGrid();
+    });
+    return;
+  }
+
+  grid.innerHTML = visibleList.map(createCardHTML).join("");
+}
+
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentView = btn.dataset.view;
+    document.getElementById("project-grid").className = `view-${currentView}`;
+  });
+});
+
+const modal = document.getElementById("project-modal");
+const audioEl = document.getElementById("modal-audio");
+const audioBox = document.getElementById("modal-audio-box");
+const playBtn = document.getElementById("audio-play-btn");
+
+function stopAudio() {
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  playBtn.textContent = "▶";
+  document.getElementById("audio-progress-fill").style.width = "0%";
+}
+
+function openModalById(id, updateHash = true) {
+  const list = visibleList.some(p => p.id === id) ? visibleList : PROJECTS;
+  currentProjectIndex = list.findIndex(p => p.id === id);
+  if (currentProjectIndex < 0) currentProjectIndex = 0;
+  currentSlideIndex = 0;
+
+  const project = list[currentProjectIndex];
+  renderModalProject(project);
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  if (updateHash) {
+    history.replaceState(null, "", `#projeto=${project.id}`);
   }
 }
 
-/* SCROLL REVEAL */
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.08});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+function renderModalProject(p) {
+  stopAudio();
+  const imgs = p.images || [p.image];
+  currentSlideIndex = 0;
 
-/* NAV SCROLL */
-window.addEventListener('scroll',()=>{document.getElementById('mainnav').classList.toggle('scrolled',scrollY>80);});
+  document.getElementById("modal-cat").textContent = p.categoryLabel;
+  document.getElementById("modal-title").textContent = p.title;
+  document.getElementById("modal-desc").textContent = p.fullDesc;
+  document.getElementById("modal-area").textContent = p.categoryLabel;
+  document.getElementById("modal-year").textContent = p.year;
+  document.getElementById("modal-tags").innerHTML = p.tags.map(t => `<span>${t}</span>`).join("");
 
-/* ABOUT PHOTOS */
-(function(){
-  const photos=['https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/representativa.png?raw=true','https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/img2.png?raw=true','https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/img3.png?raw=true','https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/img4.png?raw=true','https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/img5.png?raw=true','https://github.com/Goguenblouts/SiteMarcelio/blob/main/Sobre/img6.png?raw=true'];
-  let i=0;
-  setInterval(()=>{
-    const el=document.getElementById('about-img');
-    if(!el)return;
-    el.style.transition='opacity .7s';el.style.opacity=0;
-    setTimeout(()=>{i=(i+1)%photos.length;el.src=photos[i];el.style.opacity=1;},700);
-  },3500);
-})();
+  const thumbsEl = document.getElementById("modal-thumbs");
+  if (imgs.length > 1) {
+    thumbsEl.classList.remove("hidden");
+    thumbsEl.innerHTML = imgs.map((src, idx) => `
+      <button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Imagem ${idx + 1}">
+        <img src="${src}" alt="">
+      </button>
+    `).join("");
+    thumbsEl.querySelectorAll(".modal-thumb").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentSlideIndex = Number(btn.dataset.slide);
+        updateModalSlide(p);
+      });
+    });
+  } else {
+    thumbsEl.classList.add("hidden");
+    thumbsEl.innerHTML = "";
+  }
 
-/* SMOOTH SCROLL */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+  if (p.audio && p.audio.src) {
+    audioBox.classList.remove("hidden");
+    audioEl.src = p.audio.src;
+    document.getElementById("audio-track-title").textContent = p.audio.title || p.title;
+    document.getElementById("audio-time").textContent = "0:00";
+  } else {
+    audioBox.classList.add("hidden");
+    audioEl.removeAttribute("src");
+  }
+
+  updateModalSlide(p);
+}
+
+function updateModalSlide(p) {
+  const imgs = p.images || [p.image];
+  const activeSrc = imgs[currentSlideIndex];
+  const imgEl = document.getElementById("modal-img");
+  imgEl.src = activeSrc;
+  imgEl.alt = `${p.title} (${currentSlideIndex + 1}/${imgs.length})`;
+  document.getElementById("modal-raw").href = activeSrc;
+
+  document.querySelectorAll(".modal-thumb").forEach((t, idx) => {
+    t.classList.toggle("active", idx === currentSlideIndex);
+  });
+}
+
+function stepModal(dir) {
+  const list = visibleList.length ? visibleList : PROJECTS;
+  const currentProj = list[currentProjectIndex];
+  const imgs = currentProj.images || [currentProj.image];
+
+  const nextSlide = currentSlideIndex + dir;
+  if (nextSlide >= 0 && nextSlide < imgs.length) {
+    currentSlideIndex = nextSlide;
+    updateModalSlide(currentProj);
+    return;
+  }
+
+  currentProjectIndex = (currentProjectIndex + dir + list.length) % list.length;
+  const nextProj = list[currentProjectIndex];
+  renderModalProject(nextProj);
+  if (dir < 0) {
+    const prevImgs = nextProj.images || [nextProj.image];
+    currentSlideIndex = prevImgs.length - 1;
+    updateModalSlide(nextProj);
+  }
+  history.replaceState(null, "", `#projeto=${nextProj.id}`);
+}
+
+function closeModal() {
+  stopAudio();
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+  if (location.hash.startsWith("#projeto=")) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
+
+playBtn.addEventListener("click", () => {
+  if (audioEl.paused) {
+    audioEl.play();
+    playBtn.textContent = "❚❚";
+  } else {
+    audioEl.pause();
+    playBtn.textContent = "▶";
+  }
 });
 
-/* ABOUT GRID RESPONSIVE */
-(function(){
-  const g=document.getElementById('about-inner');
-  const ck=()=>{g.style.gridTemplateColumns=innerWidth<900?'1fr':'1fr 1.2fr';};
-  ck();window.addEventListener('resize',ck);
-})();
+audioEl.addEventListener("timeupdate", () => {
+  if (!audioEl.duration) return;
+  const pct = (audioEl.currentTime / audioEl.duration) * 100;
+  document.getElementById("audio-progress-fill").style.width = `${pct}%`;
+  const mins = Math.floor(audioEl.currentTime / 60);
+  const secs = String(Math.floor(audioEl.currentTime % 60)).padStart(2, "0");
+  document.getElementById("audio-time").textContent = `${mins}:${secs}`;
+});
+
+audioEl.addEventListener("ended", stopAudio);
+
+document.getElementById("audio-progress").addEventListener("click", e => {
+  if (!audioEl.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  audioEl.currentTime = ((e.clientX - rect.left) / rect.width) * audioEl.duration;
+});
+
+document.getElementById("modal-share").addEventListener("click", function() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    this.classList.add("copied");
+    this.textContent = "✓ Link copiado!";
+    setTimeout(() => {
+      this.classList.remove("copied");
+      this.textContent = "🔗 Compartilhar";
+    }, 2200);
+  });
+});
+
+document.addEventListener("click", e => {
+  const card = e.target.closest(".project-card");
+  if (card && card.dataset.id) {
+    openModalById(card.dataset.id);
+  }
+});
+
+document.addEventListener("mousemove", e => {
+  const card = e.target.closest(".project-card");
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+});
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("modal-prev").addEventListener("click", () => stepModal(-1));
+document.getElementById("modal-next").addEventListener("click", () => stepModal(1));
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+const drawer = document.getElementById("briefing-drawer");
+let selectedService = "Branding & Identidade Visual";
+
+function openBriefing(prefillIdea = "") {
+  if (prefillIdea) {
+    document.getElementById("client-idea").value = prefillIdea;
+  }
+  drawer.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeBriefing() {
+  drawer.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".open-briefing").forEach(btn => {
+  btn.addEventListener("click", () => openBriefing());
+});
+
+document.getElementById("modal-cta").addEventListener("click", () => {
+  const projTitle = document.getElementById("modal-title").textContent;
+  closeModal();
+  openBriefing(`Olá Marcélio! Vi o projeto "${projTitle}" no seu portfólio e gostaria de conversar sobre algo similar.`);
+});
+
+document.getElementById("drawer-close").addEventListener("click", closeBriefing);
+drawer.addEventListener("click", e => { if (e.target === drawer) closeBriefing(); });
+
+document.querySelectorAll(".service-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".service-pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    selectedService = pill.dataset.service;
+  });
+});
+
+document.getElementById("briefing-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("client-name").value.trim();
+  const idea = document.getElementById("client-idea").value.trim();
+  const text = `Olá Marcélio! Meu nome é *${name}*.\n\n*Área:* ${selectedService}\n*Sobre o projeto:* ${idea}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+
+document.getElementById("send-email-briefing").addEventListener("click", () => {
+  const name = document.getElementById("client-name").value.trim() || "Cliente";
+  const idea = document.getElementById("client-idea").value.trim();
+  const subject = `Novo Projeto (${selectedService}) — ${name}`;
+  const body = `Olá Marcélio,\n\nNome/Marca: ${name}\nÁrea: ${selectedService}\n\nDetalhes:\n${idea}`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (drawer.classList.contains("open")) closeBriefing();
+    else if (modal.classList.contains("open")) closeModal();
+  }
+  if (modal.classList.contains("open")) {
+    if (e.key === "ArrowRight") stepModal(1);
+    if (e.key === "ArrowLeft") stepModal(-1);
+  }
+});
+
+document.getElementById("project-search").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderPortfolioGrid();
+});
+
+const header = document.getElementById("site-header");
+const sections = document.querySelectorAll("main section[id]");
+const navAnchors = document.querySelectorAll(".navlinks a");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 30);
+  let current = "";
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 160) current = sec.id;
+  });
+  navAnchors.forEach(a => {
+    a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+  });
+}, { passive: true });
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+document.getElementById("copy-email").addEventListener("click", function() {
+  const email = this.dataset.email;
+  navigator.clipboard.writeText(email).then(() => {
+    const label = document.getElementById("copy-label");
+    this.classList.add("copied");
+    label.textContent = "E-mail copiado!";
+    setTimeout(() => {
+      this.classList.remove("copied");
+      label.textContent = email;
+    }, 2200);
+  });
+});
+
+document.getElementById("menu-toggle").addEventListener("click", () => {
+  const old = document.getElementById("mobile-nav");
+  if (old) { old.remove(); return; }
+  const menu = document.createElement("div");
+  menu.id = "mobile-nav";
+  menu.style.cssText = "position:fixed;inset:0;z-index:99;background:#080611f5;backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-size:23px;font-family:'Space Grotesk';color:#FFFFFF";
+  menu.innerHTML = '<button aria-label="Fechar menu" style="position:absolute;top:20px;right:22px;background:none;color:#FFFFFF;border:1px solid #A000FF66;border-radius:50%;width:42px;height:42px">×</button><a href="#inicio">Início</a><a href="#projetos">Destaques</a><a href="#explorar">Portfólio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>';
+  menu.querySelector("button").onclick = () => menu.remove();
+  menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.remove());
+  document.body.appendChild(menu);
+});
+
+renderFeatured();
+renderCategories();
+renderPortfolioGrid();
+
+function checkDeepLink() {
+  if (location.hash.startsWith("#projeto=")) {
+    const targetId = decodeURIComponent(location.hash.replace("#projeto=", ""));
+    if (PROJECTS.some(p => p.id === targetId)) {
+      openModalById(targetId, false);
+    }
+  }
+}
+window.addEventListener("hashchange", checkDeepLink);
+checkDeepLink();
 </script>
 </body>
 </html>
